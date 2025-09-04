@@ -4,6 +4,9 @@
     "outDir": "dist", // compiled files
     "rootDir": "src", // source files
 
+    "experimentalDecorators": true, // for typeorm migrations
+    "emitDecoratorMetadata": true, // for typeorm migrations
+
     /* Language & Module */
     "target": "ES2020", // async/await, modern JS
     "module": "CommonJS", // Node.js uses CommonJS
@@ -16,7 +19,7 @@
     "strict": true, // enable all strict checks
     "noImplicitAny": true, // no implicit `any`
     "strictNullChecks": true, // null safety
-    "strictPropertyInitialization": true,
+    "strictPropertyInitialization": false,
     "noUnusedLocals": false, // fail on unused variables
     "noUnusedParameters": false, // fail on unused params
     "noFallthroughCasesInSwitch": true,

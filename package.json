@@ -2,7 +2,11 @@
   "scripts": {
     "dev": "nodemon --watch src --exec ts-node src/index.ts",
     "build": "tsc",
-    "start": "node dist/index.js"
+    "start": "node dist/index.js",
+    "typeorm:cli": "typeorm-ts-node-commonjs -d src/database/db-connection.ts",
+    "migration:create": "cd src/database/migrations/ && typeorm migration:create",
+    "migration:run": "npm run typeorm:cli migration:run",
+    "migration:revert": "npm run typeorm:cli migration:revert"
   },
   "dependencies": {
     "cors": "^2.8.5",

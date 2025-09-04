@@ -1,7 +1,6 @@
 import "reflect-metadata";
 import { DataSource } from "typeorm";
 import { env } from "../env";
-// import { User } from "../entities/User";
 
 export const AppDataSource = new DataSource({
   type: "mysql",
@@ -10,9 +9,10 @@ export const AppDataSource = new DataSource({
   username: env.DB_USER,
   password: env.DB_PASSWORD,
   database: env.DB_NAME,
-  entities: [],
+  entities: ["src/database/entities/*.ts"],
   synchronize: false,
   logging: true,
+  migrations: ["src/database/migrations/*.ts"],
   extra: {
     connectionLimit: env.DB_CONNECTION_LIMIT,
   },
