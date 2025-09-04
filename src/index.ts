@@ -1,9 +1,15 @@
 import express from "express";
-import { env } from "./env";
+import { env } from "@utils/env";
 import cors from "cors";
 import helmet from "helmet";
-import { RequestLogger } from "./request-logger";
-import { initDB } from "./database/db-connection";
+import { RequestLogger } from "@utils/request-logger";
+import { initDB } from "@database/db-connection";
+import { globalErrorHandler } from "@utils/global-error-handler";
+import { NotFoundHandler } from "@utils/404-handler";
+import userRoutes from "@routes/user.route";
+import authRoutes from "@routes/auth.route";
+import { authenticate } from "@utils/authenticate";
+import { authorize } from "@utils/authorize";
 
 const app = express();
 
@@ -14,15 +20,12 @@ app.use(express.urlencoded({ extended: true }));
 app.use(RequestLogger);
 
 // routes
+app.use("/user", authenticate, authorize("SUPER_ADMIN"), userRoutes);
+app.use("/auth", authRoutes);
+//routes
 
-app.use((req, res, next) => {
-  res.status(404).json({ message: "Route not Found!" });
-});
-
-app.use((err: Error, req: any, res: any, next: any) => {
-  console.error(err.stack);
-  res.status(500).json({ message: "Internal Server Error!" });
-});
+app.use(NotFoundHandler);
+app.use(globalErrorHandler);
 
 initDB().then(() => {
   app.listen(env.PORT, () => {

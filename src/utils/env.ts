@@ -14,4 +14,5 @@ export const env = {
   DB_PASSWORD: requireEnv("DB_PASSWORD"),
   DB_NAME: requireEnv("DB_NAME"),
   DB_CONNECTION_LIMIT: requireEnv("DB_CONNECTION_LIMIT"),
+  JWT_SECRET: requireEnv("JWT_SECRET"),
 };

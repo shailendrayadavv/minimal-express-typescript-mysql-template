@@ -33,7 +33,9 @@
     "paths": {
       "@routes/*": ["routes/*"],
       "@controllers/*": ["controllers/*"],
-      "@models/*": ["models/*"],
+      "@repositories/*": ["repositories/*"],
+      "@services/*": ["services/*"],
+      "@database/*": ["database/*"],
       "@utils/*": ["utils/*"]
     }
   },

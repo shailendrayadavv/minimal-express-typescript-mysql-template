@@ -12,9 +12,6 @@ export class User {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @Column({ unique: true })
-  uuid: string;
-
   @Column()
   name: string;
 
@@ -43,6 +40,6 @@ export class User {
   @DeleteDateColumn({ nullable: true })
   deleted_at: Date | null;
 
-  @OneToMany(() => RoleUserMapping, (rum) => rum.user)
+  @OneToMany(() => RoleUserMapping, (rum) => rum.user, { cascade: ["insert"] })
   roleMappings: RoleUserMapping[];
 }

@@ -6,13 +6,12 @@ export class InitialSchema1756976057127 implements MigrationInterface {
     await queryRunner.query(`
       CREATE TABLE users (
         id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
-        uuid VARCHAR(255) NOT NULL UNIQUE,
         name VARCHAR(255) NOT NULL,
         email VARCHAR(255) NOT NULL UNIQUE,
         password VARCHAR(255) NOT NULL,
         created_by VARCHAR(255) NOT NULL,
         created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-        updated_by VARCHAR(255) NOT NULL,
+        updated_by VARCHAR(255) DEFAULT NULL,
         updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
         deleted_at DATETIME DEFAULT NULL
       ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
@@ -77,8 +76,8 @@ export class InitialSchema1756976057127 implements MigrationInterface {
         CONSTRAINT fk_role_user_mapping_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
         CONSTRAINT fk_role_user_mapping_role FOREIGN KEY (role_id) REFERENCES role(id) ON DELETE CASCADE,
         UNIQUE KEY uq_user_role (user_id, role_id)
-      ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
-    `);
+        ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+        `);
 
     // Project table
     await queryRunner.query(`
@@ -92,8 +91,21 @@ export class InitialSchema1756976057127 implements MigrationInterface {
         created_by VARCHAR(255) NOT NULL,
         deleted_at DATETIME DEFAULT NULL,
         CONSTRAINT fk_project_community FOREIGN KEY (community_id) REFERENCES community(id) ON DELETE CASCADE
-      ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+        ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+        `);
+
+    //master data
+    await queryRunner.query(
+      "INSERT INTO role(id, name) VALUES(1, 'SUPER_ADMIN'), (2, 'ADMIN'), (3, 'USER');"
+    );
+
+    await queryRunner.query(`
+     INSERT INTO users(id, name, email, password, created_by) VALUES (1,"Super Admin","director@epixelstudio.com","$2b$10$rzmpI1vCMAOYGsrGeKMQJeZNq0KzRGntOOSd1b.bovzA52zDJlxdq","ADVANCED ACCESS");  
     `);
+
+    await queryRunner.query(
+      `INSERT INTO role_user_mapping(id, created_by, user_id, role_id) VALUES (1,"ADVANCED ACCESS",1,1);`
+    );
   }
 
   public async down(queryRunner: QueryRunner): Promise<void> {
