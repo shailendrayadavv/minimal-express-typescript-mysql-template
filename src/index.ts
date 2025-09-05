@@ -1,15 +1,15 @@
 import express from "express";
-import { env } from "@utils/env";
 import cors from "cors";
 import helmet from "helmet";
-import { RequestLogger } from "@utils/request-logger";
-import { initDB } from "@database/db-connection";
-import { globalErrorHandler } from "@utils/global-error-handler";
-import { NotFoundHandler } from "@utils/404-handler";
-import userRoutes from "@routes/user.route";
-import authRoutes from "@routes/auth.route";
-import { authenticate } from "@utils/authenticate";
-import { authorize } from "@utils/authorize";
+import { RequestLogger } from "./utils/request-logger";
+import { authenticate } from "./utils/authenticate";
+import { authorize } from "./utils/authorize";
+import userRoutes from "./routes/user.route";
+import authRoutes from "./routes/auth.route";
+import { NotFoundHandler } from "./utils/404-handler";
+import { globalErrorHandler } from "./utils/global-error-handler";
+import { initDB } from "./database/db-connection";
+import { env } from "./utils/env";
 
 const app = express();
 

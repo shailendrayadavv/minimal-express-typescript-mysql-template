@@ -1,6 +1,6 @@
-import { UserService } from "@services/user.service";
-import { BadRequestError } from "@utils/custom-errors";
 import { Request, Response } from "express";
+import { UserService } from "../services/user.service";
+import { BadRequestError } from "../utils/custom-errors";
 
 export class UserController {
   private userService = new UserService();

@@ -9,10 +9,18 @@ export const AppDataSource = new DataSource({
   username: env.DB_USER,
   password: env.DB_PASSWORD,
   database: env.DB_NAME,
-  entities: ["src/database/entities/*.ts"],
   synchronize: false,
   logging: true,
-  migrations: ["src/database/migrations/*.ts"],
+  entities: [
+    env.NODE_ENV === "production"
+      ? "dist/database/entities/*.js"
+      : "src/database/entities/*.ts",
+  ],
+  migrations: [
+    env.NODE_ENV === "production"
+      ? "dist/database/migrations/*.js"
+      : "src/database/migrations/*.ts",
+  ],
   extra: {
     connectionLimit: env.DB_CONNECTION_LIMIT,
   },

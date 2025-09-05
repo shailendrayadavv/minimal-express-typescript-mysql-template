@@ -1,6 +1,6 @@
-import { AuthService } from "@services/auth.service";
-import { BadRequestError } from "@utils/custom-errors";
 import { Request, Response } from "express";
+import { AuthService } from "../services/auth.service";
+import { BadRequestError } from "../utils/custom-errors";
 
 export class AuthController {
   private authService = new AuthService();

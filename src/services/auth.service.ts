@@ -1,7 +1,7 @@
-import { BcryptService } from "@services/bcrypt.service";
-import { JwtService, TokenPayload, TokenType } from "@services/jwt.service";
-import { UserRepository } from "@repositories/user.repository";
-import { BadRequestError, UnauthorizedError } from "@utils/custom-errors";
+import { UserRepository } from "../repositories/user.repository";
+import { BadRequestError, UnauthorizedError } from "../utils/custom-errors";
+import { BcryptService } from "./bcrypt.service";
+import { JwtService, TokenPayload, TokenType } from "./jwt.service";
 
 export class AuthService {
   private userRepo = new UserRepository();

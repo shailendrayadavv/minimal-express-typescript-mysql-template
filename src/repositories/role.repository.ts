@@ -1,6 +1,6 @@
-import { AppDataSource } from "@database/db-connection";
-import { Role } from "@database/entities/role.entity";
 import { IsNull, Repository } from "typeorm";
+import { Role } from "../database/entities/role.entity";
+import { AppDataSource } from "../database/db-connection";
 
 export class RoleRepository {
   private repo: Repository<Role>;

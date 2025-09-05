@@ -1,7 +1,7 @@
-import { RoleRepository } from "@repositories/role.repository";
-import { UserRepository } from "@repositories/user.repository";
-import { BcryptService } from "@services/bcrypt.service";
-import { BadRequestError } from "@utils/custom-errors";
+import { RoleRepository } from "../repositories/role.repository";
+import { UserRepository } from "../repositories/user.repository";
+import { BadRequestError } from "../utils/custom-errors";
+import { BcryptService } from "./bcrypt.service";
 
 export class UserService {
   private userRepo = new UserRepository();

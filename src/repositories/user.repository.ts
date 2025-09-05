@@ -1,8 +1,8 @@
-import { AppDataSource } from "@database/db-connection";
-import { RoleUserMapping } from "@database/entities/role-user-mapping.entity";
-import { Role } from "@database/entities/role.entity";
-import { User } from "@database/entities/user.entity";
 import { IsNull, Repository } from "typeorm";
+import { User } from "../database/entities/user.entity";
+import { AppDataSource } from "../database/db-connection";
+import { Role } from "../database/entities/role.entity";
+import { RoleUserMapping } from "../database/entities/role-user-mapping.entity";
 
 export class UserRepository {
   private repo: Repository<User>;
@@ -32,7 +32,7 @@ export class UserRepository {
     user.created_by = "ADVANCED ACCESS"; // TODO: in future replace
     const roleMap = new RoleUserMapping();
     roleMap.role = role;
-    roleMap.created_by = "ADVANCED ACCESS"
+    roleMap.created_by = "ADVANCED ACCESS";
     user.roleMappings = [roleMap];
     return this.repo.save(user);
   }

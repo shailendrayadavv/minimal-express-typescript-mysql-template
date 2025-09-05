@@ -1,5 +1,5 @@
 import jwt from "jsonwebtoken";
-import { env } from "@utils/env";
+import { env } from "../utils/env";
 
 export interface TokenPayload {
   id: number;

@@ -7,6 +7,7 @@ function requireEnv(key: string): string {
 }
 
 export const env = {
+  NODE_ENV: requireEnv("NODE_ENV"),
   PORT: requireEnv("PORT"),
   DB_HOST: requireEnv("DB_HOST"),
   DB_PORT: requireEnv("DB_PORT"),

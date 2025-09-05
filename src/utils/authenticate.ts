@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from "express";
-import { JwtService, TokenPayload } from "@services/jwt.service";
+import { JwtService, TokenPayload } from "../services/jwt.service";
 
 declare global {
   namespace Express {
